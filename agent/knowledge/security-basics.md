@@ -1,51 +1,56 @@
-# Fundamentos de segurança
+# Caderno de segurança da Lupa
 
-Use esta base para explicar conceitos de segurança com clareza. Ela apoia a análise, mas não substitui evidências do código, configuração ou ambiente analisado.
+Esta base ajuda a explicar os termos usados pelo método FAROL. A classificação final depende do sistema e das evidências; definições isoladas não confirmam um achado.
 
-## Conceitos essenciais
+## Vocabulário de análise
 
-- **Ativo:** dado, serviço, sistema ou recurso que precisa ser protegido.
-- **Ameaça:** circunstância ou agente capaz de causar dano a um ativo.
-- **Vulnerabilidade:** fraqueza que pode ser aproveitada ou acionada em determinadas condições.
-- **Risco:** combinação contextual da probabilidade de um evento e do impacto que ele teria. Uma falha não determina sozinha o risco: exposição, pré-condições, controles e valor do ativo importam.
-- **Controle:** medida preventiva, detectiva ou corretiva que reduz probabilidade, impacto ou tempo de resposta.
+- **Ativo:** informação, serviço ou recurso cujo funcionamento ou proteção importa para alguém.
+- **Ameaça:** evento ou agente capaz de causar dano ao ativo.
+- **Vulnerabilidade:** condição técnica que pode permitir um resultado indesejado quando certas condições estão presentes.
+- **Risco:** possibilidade contextual de dano, considerada junto com a probabilidade e a consequência. Exposição, controles, acesso e valor dos dados alteram essa avaliação.
+- **Controle:** medida que evita, detecta, limita ou ajuda a recuperar de um evento.
 
-Não confunda severidade técnica com risco de negócio. Uma fraqueza pode ter grande impacto potencial, mas baixa probabilidade no contexto atual; explique essa distinção e as incertezas.
+Uma vulnerabilidade não define sozinha a prioridade. Separe a gravidade potencial da chance observada no ambiente e diga quais informações poderiam mudar a conclusão.
 
-## Tríade CIA
+## Confidencialidade, integridade e disponibilidade
 
-- **Confidencialidade:** somente pessoas e sistemas autorizados acessam a informação.
-- **Integridade:** dados e operações permanecem corretos e não são alterados indevidamente.
-- **Disponibilidade:** sistemas e dados ficam acessíveis quando necessários.
+- **Confidencialidade:** restringir o acesso à informação a identidades autorizadas.
+- **Integridade:** preservar a correção e a origem esperada de dados e operações.
+- **Disponibilidade:** manter dados e serviços utilizáveis no momento necessário.
 
-Ao avaliar impacto, indique quais propriedades podem ser afetadas e como. Uma mesma vulnerabilidade pode afetar mais de uma propriedade.
+No campo de impacto do FAROL, descreva o efeito concreto em uma ou mais dessas propriedades. Não basta escrever apenas a sigla CIA.
 
-## Estimativa qualitativa
+## Evidência e confiança
 
-Use probabilidade Baixa, Média ou Alta e severidade Baixa, Média, Alta ou Crítica. Justifique a avaliação considerando, quando aplicável:
+- **Observado:** aparece diretamente no trecho, configuração ou resultado fornecido.
+- **Hipótese:** depende de uma condição ainda não verificada, como a forma de implantação ou uma permissão externa.
+- **Desconhecido:** não há dados suficientes para avaliar.
 
-- exposição do ativo e alcance de uma falha;
-- acesso e pré-condições necessários;
-- controles existentes e possibilidade de detecção;
-- sensibilidade e volume dos dados;
-- efeitos sobre operações e usuários;
-- facilidade de recuperação e reversibilidade.
+Use confiança alta quando o caminho relevante estiver demonstrado no material; média quando depender de premissas explícitas; baixa quando faltarem contexto ou evidências decisivas. Confiança descreve a qualidade da análise, não a severidade.
 
-Registre a confiança separadamente. Confiança baixa significa que faltam evidências relevantes, não que o risco seja necessariamente baixo. Não invente uma pontuação CVSS nem converta categorias qualitativas em números sem método definido.
+## Estimativa usada no projeto
 
-## Classificações
+Estime a probabilidade como baixa, média ou alta, considerando exposição, pré-condições de acesso e controles. Estime o impacto como baixo, moderado, alto ou crítico, considerando alcance, sensibilidade dos dados, interrupção e possibilidade de recuperação.
 
-- **CWE** organiza tipos de fraqueza de software. Use a categoria mais específica sustentada pelas evidências e explique a escolha.
-- **MITRE ATT&CK** descreve táticas e técnicas observadas no comportamento de adversários. Não é uma lista de vulnerabilidades nem deve ser anexada automaticamente a cada achado. Cite uma técnica somente quando houver relação clara com o cenário, com identificador e justificativa.
+| Probabilidade \\ Impacto | Baixo | Moderado | Alto | Crítico |
+|-------------------------|------|----------|------|---------|
+| Baixa | Baixa | Baixa | Média | Alta |
+| Média | Baixa | Média | Alta | Crítica |
+| Alta | Média | Alta | Crítica | Crítica |
 
-## Boas práticas defensivas
+Esta matriz é uma régua didática criada para este projeto, não um padrão de mercado nem substituta de CVSS. Registre a razão da escolha e a confiança ao lado do resultado.
 
-- Use consultas parametrizadas para separar dados de comandos em operações com banco de dados.
-- Aplique autorização no servidor a cada operação sensível; autenticação, por si só, não concede permissão.
-- Valide entradas conforme o contexto e codifique saídas para o destino apropriado.
-- Aplique menor privilégio a contas, serviços, tokens e permissões de arquivos.
-- Armazene segredos fora do código e faça rotação quando houver suspeita de exposição.
-- Mantenha dependências e sistemas atualizados com um processo de avaliação e implantação controlado.
-- Registre eventos relevantes sem expor senhas, tokens ou dados pessoais desnecessários.
-- Mantenha testes, revisão de código, backups e um processo de resposta a incidentes proporcional ao sistema.
-- Verifique correções com testes de regressão em ambiente próprio e autorizado; não trate uma verificação limitada como prova de segurança total.
+## Como usar classificações
+
+- **CWE** identifica classes de fraqueza de software. Consulte o [catálogo CWE](https://cwe.mitre.org/) e use um identificador apenas quando a evidência sustentar a correspondência.
+- **MITRE ATT&CK** descreve comportamento e técnicas de adversários. Consulte [ATT&CK](https://attack.mitre.org/) somente quando o cenário realmente envolver uma técnica mapeável. Uma falha de código não é, por si só, uma técnica ATT&CK.
+
+## Princípios de correção
+
+- Prefira eliminar a causa da falha a esconder seu sintoma.
+- Separe dados de comandos em operações de banco com interfaces parametrizadas.
+- Verifique autorização no servidor e conceda a cada componente apenas as permissões necessárias.
+- Trate entradas e saídas conforme o contexto em que serão usadas.
+- Mantenha segredos fora do código, limite seu acesso e evite registrá-los em logs.
+- Planeje atualização de dependências, revisão de código e testes de regressão.
+- Valide em código, testes ou laboratório próprio; uma verificação pontual não prova ausência de outras falhas.
