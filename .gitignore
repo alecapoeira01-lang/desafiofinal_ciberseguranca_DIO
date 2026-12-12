@@ -5,7 +5,13 @@ Thumbs.db
 # Arquivos locais do harness
 .claude/settings.local.json
 .antigravity/
+.vscode/
+.venv/
 *.local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
 
 # Logs e temporários
 *.log
