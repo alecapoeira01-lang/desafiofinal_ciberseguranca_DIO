@@ -43,6 +43,7 @@ A matriz é uma convenção didática deste projeto. O agente deve explicar a ju
 - `skills/vulnerability-analysis/README.md`: explicação da skill para pessoas.
 - `lab/app_before.py`: exemplo vulnerável, reservado à revisão estática.
 - `lab/app.py` e `lab/test_app.py`: correção parametrizada e testes locais.
+- `lab/evidencia-hermes.md`: resumo da análise estática feita pelo Hermes.
 
 ## Validação local
 
