@@ -23,3 +23,7 @@ Os testes usam exclusivamente a biblioteca padrão do Python e um banco temporá
 ## Revisão com um agente
 
 Abra o repositório na raiz do harness e peça uma análise estática de `lab/app_before.py` pelo método FAROL. Depois compare a orientação com `lab/app.py` e rode os testes acima. Não solicite payloads nem execute o exemplo vulnerável.
+
+## Captura da análise
+
+![Resposta do Hermes à análise estática FAROL do laboratório](evidencia_imagem.png)

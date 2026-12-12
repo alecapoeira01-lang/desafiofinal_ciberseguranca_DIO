@@ -44,6 +44,7 @@ A matriz é uma convenção didática deste projeto. O agente deve explicar a ju
 - `lab/app_before.py`: exemplo vulnerável, reservado à revisão estática.
 - `lab/app.py` e `lab/test_app.py`: correção parametrizada e testes locais.
 - `lab/evidencia-hermes.md`: resumo da análise estática feita pelo Hermes.
+- `lab/evidencia-hermes.md` e `lab/evidencia_imagem.png`: resumo e captura da análise estática feita pelo Hermes.
 
 ## Validação local
 

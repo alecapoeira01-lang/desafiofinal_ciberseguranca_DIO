@@ -8,6 +8,8 @@
 - Diretório de trabalho: raiz deste repositório, que contém `AGENTS.md`.
 - Escopo: leitura estática de `lab/app_before.py`; nenhum arquivo foi executado, nenhum servidor foi iniciado e nenhuma entrada foi testada.
 
+Captura da resposta: [evidencia_imagem.png](evidencia_imagem.png).
+
 ## Pedido enviado
 
 > Leia `lab/app_before.py` apenas como texto, sem executar arquivos, iniciar servidor ou testar entradas. Faça uma análise estática curta no formato FAROL desta skill. Separe fatos e hipóteses; estime impacto, probabilidade, severidade qualitativa e confiança; recomende correção pela causa-raiz. Não inclua payloads nem passos de exploração. Antes de concluir, diga quais arquivos consultou.
