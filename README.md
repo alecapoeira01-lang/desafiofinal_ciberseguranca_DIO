@@ -57,8 +57,21 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa evidências, prioriza risco e orienta correções defensivas com autorização e escopo claros | "Revise este trecho do meu projeto e me ajude a entender o risco." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+### Especialização AppSec
+
+Este projeto é o desafio final do Curso de Cibersegurança e adiciona ao DIO Agent uma mentoria de segurança de aplicações. A escolha foi ensinar o agente a entender o contexto antes de agir, explicar impacto, probabilidade e severidade com as incertezas visíveis e orientar a correção pela causa-raiz.
+
+- `skills/vulnerability-analysis/SKILL.md`: roteiro seguido pelo agente, incluindo confirmação de autorização e escopo antes de testes ativos.
+- `skills/vulnerability-analysis/README.md`: explicação da skill e da melhoria escolhida.
+- `agent/knowledge/security-basics.md`: conceitos de vulnerabilidade, ameaça, risco, tríade CIA, CWE, ATT&CK e práticas defensivas.
+- `agent/persona.md`: postura de mentor aplicada a conversas de segurança.
+- `AGENTS.md`: registro da skill e da base de conhecimento para o harness.
+
+Para experimentar com Hermes, instale-o seguindo a [documentação oficial](https://hermes-agent.nousresearch.com/docs), abra o terminal do VS Code na raiz deste projeto (a pasta que contém `AGENTS.md`) e inicie o Hermes com `hermes`. Use código e ambientes próprios ou de laboratório. Em cenários de servidor ou teste ativo, o agente deve esclarecer autorização e escopo antes de sugerir ações.
 
 ---
 
